@@ -34,12 +34,14 @@ committed lock pins DIE at a commit GitHub has.
 [die-config](https://github.com/0xDEADBEE7/die-config)'s `delta_shot` example records it. It makes
 an invented repository, opens delta on it with `\d` through that config's keys, theme and faces,
 plays a few seconds of keys (moves, a search, a commit's files, two diffs and back) and draws each
-screen through DIE's renderer at 2x, as DIE.app does, with the keys captioned. `tour.png` is an
-animated PNG, which browsers and GitHub play as they play a GIF, in full colour; each frame holds
-only the rectangle that changed. From a die-config checkout beside this one:
+screen through DIE's renderer at 2x, as DIE.app does, with the keys captioned.
+[filmstrip](https://github.com/0xDEADBEE7/filmstrip) films the screens into `tour.webp`, a lossless
+animated WebP, which browsers and GitHub play as they play a GIF, in full colour. From a
+die-config checkout beside this one:
 
 ```sh
-cargo run --release --example delta_shot -- ../die-delta/docs/images
+cargo run --release --example delta_shot -- target/delta-tour
+filmstrip target/delta-tour/manifest.json -o ../die-delta/docs/images/tour.webp
 ```
 
 [Back to the README](../README.md)

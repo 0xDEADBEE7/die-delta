@@ -3,11 +3,12 @@
 Your git history in a [DIE](https://github.com/0xDEADBEE7/die) buffer: the commits, the files each
 one changed, and their diffs, as text you move through with Vim's keys.
 
-<img src="docs/images/tour.png" width="100%" alt="An animated tour of delta in DIE: the commits of a small repository, with green dots for commits and purple diamonds for merges; the selection moves down and up; typing /station filters the list to five commits; RET on one opens its message and files, with a rename and stat bars; RET on a file opens its diff in green and red with the changed words in bold; n goes to the next file; b twice goes back to the commits, and d clears the query">
+<img src="docs/images/tour.webp" width="100%" alt="An animated tour of delta in DIE: the commits of a small repository, with green dots for commits and purple diamonds for merges; the selection moves down and up; typing /station filters the list to five commits; RET on one opens its message and files, with a rename and stat bars; RET on a file opens its diff in green and red with the changed words in bold; n goes to the next file; b twice goes back to the commits, and d clears the query">
 
 The repository is invented. [die-config](https://github.com/0xDEADBEE7/die-config)'s `delta_shot`
-example makes it, plays these keys and draws each screen as DIE.app does; the caption at the bottom
-right is the key just pressed.
+example makes it, plays these keys and draws each screen as DIE.app does, and
+[filmstrip](https://github.com/0xDEADBEE7/filmstrip) films them; the caption at the bottom right is
+the key just pressed.
 
 ## What it does
 
