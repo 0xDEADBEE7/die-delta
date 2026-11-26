@@ -3,12 +3,11 @@
 Your git history in a [DIE](https://github.com/0xDEADBEE7/die) buffer: the commits, the files each
 one changed, and their diffs, as text you move through with Vim's keys.
 
-<img src="docs/images/commits.png" width="100%" alt="The commits of a small repository, newest first: a row for the uncommitted changes with their line counts, green dots for commits and purple diamonds for two merges, short hashes and dates, and the newest selected, its branch and tag beside it">
-
-<img src="docs/images/files.png" width="49%" alt="One commit: its hash, date and tag, the branches that have it, its subject in bold and its message, then the five files it changed, a rename among them, with their counts and green and red stat bars"> <img src="docs/images/diff.png" width="49%" alt="One file's diff: the commit's subject and counts, then two hunks in green and red, the words that changed in bold, with the unchanged lines between them folded">
+<img src="docs/images/tour.png" width="100%" alt="An animated tour of delta in DIE: the commits of a small repository, with green dots for commits and purple diamonds for merges; the selection moves down and up; typing /station filters the list to five commits; RET on one opens its message and files, with a rename and stat bars; RET on a file opens its diff in green and red with the changed words in bold; n goes to the next file; b twice goes back to the commits, and d clears the query">
 
 The repository is invented. [die-config](https://github.com/0xDEADBEE7/die-config)'s `delta_shot`
-example makes it and draws these screens as DIE.app does.
+example makes it, plays these keys and draws each screen as DIE.app does; the caption at the bottom
+right is the key just pressed.
 
 ## What it does
 
@@ -41,7 +40,7 @@ keys.bind(State::Normal, "<leader>d", "delta");
 
 - [Using it](docs/usage.md): the three screens and their keys, copying, options, faces and the git
   it runs
-- [Development](docs/development.md): building beside DIE, the tests and the README's pictures
+- [Development](docs/development.md): building beside DIE, the tests and the README's animation
 
 ## Licence
 

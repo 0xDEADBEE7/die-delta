@@ -29,12 +29,14 @@ with die-vim and need no window.
 A build with the dev config rewrites `Cargo.lock` to the checkout's paths; don't commit that. The
 committed lock pins DIE at a commit GitHub has.
 
-## The README's pictures
+## The README's animation
 
-[die-config](https://github.com/0xDEADBEE7/die-config)'s `delta_shot` example draws them. It makes
+[die-config](https://github.com/0xDEADBEE7/die-config)'s `delta_shot` example records it. It makes
 an invented repository, opens delta on it with `\d` through that config's keys, theme and faces,
-and draws three screens through DIE's renderer at 2x, as DIE.app does: the commits, a commit's
-files and a diff. From a die-config checkout beside this one:
+plays a few seconds of keys (moves, a search, a commit's files, two diffs and back) and draws each
+screen through DIE's renderer at 2x, as DIE.app does, with the keys captioned. `tour.png` is an
+animated PNG, which browsers and GitHub play as they play a GIF, in full colour; each frame holds
+only the rectangle that changed. From a die-config checkout beside this one:
 
 ```sh
 cargo run --release --example delta_shot -- ../die-delta/docs/images
