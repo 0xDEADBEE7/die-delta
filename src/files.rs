@@ -287,24 +287,23 @@ pub(crate) fn start(
     target: Target,
     branch: Option<String>,
 ) -> Result {
-    if let Some(old) = ctx.find_buffer(crate::DIFF_BUFFER) {
-        ctx.kill(old);
-    }
-    let buf = list_buffer(ctx, FILES_BUFFER, &shared.toplevel)?;
-    ctx.enable_mode::<Files>(buf)?;
-    ctx.with_mode(buf, |f: &mut Files, ctx| {
-        (f.shared, f.branch) = (shared, branch);
-        match &target {
-            Target::Work(t) => f.files = Some(t.files.clone()),
-            Target::Commit(_) => {}
-        }
-        f.target = target;
-        if f.files.is_none() {
-            f.reload(ctx, buf);
-        }
-    })?;
-    ctx.show(buf, ShowIn::Current)?;
-    crate::redraw::<Files>(ctx, buf)
+    crate::replacing(ctx, &[crate::DIFF_BUFFER], |ctx| {
+        let buf = list_buffer(ctx, FILES_BUFFER, &shared.toplevel)?;
+        ctx.enable_mode::<Files>(buf)?;
+        ctx.with_mode(buf, |f: &mut Files, ctx| {
+            (f.shared, f.branch) = (shared, branch);
+            match &target {
+                Target::Work(t) => f.files = Some(t.files.clone()),
+                Target::Commit(_) => {}
+            }
+            f.target = target;
+            if f.files.is_none() {
+                f.reload(ctx, buf);
+            }
+        })?;
+        ctx.show(buf, ShowIn::Current)?;
+        crate::redraw::<Files>(ctx, buf)
+    })
 }
 
 /// `RET`: stop searching, and show the selected file's diff.

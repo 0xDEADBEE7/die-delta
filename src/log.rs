@@ -344,20 +344,18 @@ impl Screen for Log {
 /// Show the commits of the repo `shared` is about in this window, in a new `*delta*`, and ask
 /// git for them. The files and the diff go.
 pub(crate) fn start(ctx: &mut Ctx, shared: Shared) -> Result {
-    for name in [crate::DIFF_BUFFER, crate::FILES_BUFFER] {
-        if let Some(old) = ctx.find_buffer(name) {
-            ctx.kill(old);
-        }
-    }
-    let buf = list_buffer(ctx, LOG_BUFFER, &shared.toplevel)?;
-    ctx.enable_mode::<Log>(buf)?;
-    ctx.with_mode(buf, |l: &mut Log, ctx| {
-        l.first_parent = shared.options.first_parent;
-        l.shared = Rc::new(shared);
-        l.reload(ctx, buf);
-    })?;
-    ctx.show(buf, ShowIn::Current)?;
-    crate::redraw::<Log>(ctx, buf)
+    let doomed = [crate::DIFF_BUFFER, crate::FILES_BUFFER];
+    crate::replacing(ctx, &doomed, |ctx| {
+        let buf = list_buffer(ctx, LOG_BUFFER, &shared.toplevel)?;
+        ctx.enable_mode::<Log>(buf)?;
+        ctx.with_mode(buf, |l: &mut Log, ctx| {
+            l.first_parent = shared.options.first_parent;
+            l.shared = Rc::new(shared);
+            l.reload(ctx, buf);
+        })?;
+        ctx.show(buf, ShowIn::Current)?;
+        crate::redraw::<Log>(ctx, buf)
+    })
 }
 
 /// `RET`: stop searching, and open the selected row's files.

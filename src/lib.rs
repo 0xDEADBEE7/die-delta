@@ -479,6 +479,24 @@ fn fresh(ctx: &mut Ctx, name: &str, dir: &Path, f: impl FnOnce(&mut Settings)) -
     Ok(buf)
 }
 
+/// Kill the screens called `names` around `open`, which shows a new screen in this window: those
+/// no window shows first, and the others once it's shown. A window whose buffer is killed shows
+/// another, whose modes hear of its size later, so no window may fall back on a screen that's
+/// about to go.
+fn replacing(ctx: &mut Ctx, names: &[&str], open: impl FnOnce(&mut Ctx) -> Result) -> Result {
+    let old: Vec<BufferId> = names.iter().filter_map(|n| ctx.find_buffer(n)).collect();
+    let (shown, hidden): (Vec<_>, Vec<_>) =
+        old.into_iter().partition(|b| !windows(ctx, *b).is_empty());
+    for b in hidden {
+        ctx.kill(b);
+    }
+    open(ctx)?;
+    for b in shown {
+        ctx.kill(b);
+    }
+    Ok(())
+}
+
 /// A new buffer for a list: no wrapping and no cursor.
 fn list_buffer(ctx: &mut Ctx, name: &str, dir: &Path) -> Result<BufferId> {
     fresh(ctx, name, dir, |s| {

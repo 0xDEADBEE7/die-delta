@@ -640,3 +640,48 @@ fn the_screens_keep_your_margins_and_z_turns_them_off_and_on() {
     delta(&mut h);
     assert_eq!(first(&mut h), format!("{pad}{log_title}"));
 }
+
+/// `delta` again from any screen starts afresh with no error, though the screen it's run from
+/// goes and its window shows another for a moment: the files, the diff, the commits, and the
+/// diff beside the commits in a split.
+#[test]
+fn delta_again_from_any_screen_starts_afresh_without_an_error() {
+    let (repo, _) = merged("again");
+    let (mut h, _) = harness(&repo, "src/lib.rs");
+    let again = |h: &mut Harness, from: &str| {
+        h.run("delta", &Args::default()).unwrap();
+        h.run_until_idle();
+        assert_eq!(h.take_errors(), Vec::<String>::new(), "from {from}");
+        let log = h.find_buffer(LOG_BUFFER);
+        assert_eq!(h.focused_buffer(), log, "from {from}");
+        assert!(h.find_buffer(FILES_BUFFER).is_none() && h.find_buffer(DIFF_BUFFER).is_none());
+    };
+    delta(&mut h);
+    keys(&mut h, "<CR>");
+    again(&mut h, "the files");
+    keys(&mut h, "<CR><CR>");
+    again(&mut h, "the diff");
+    again(&mut h, "the commits");
+    keys(&mut h, "<CR><CR><C-w>v");
+    let diff = h.find_buffer(DIFF_BUFFER).unwrap();
+    keys(&mut h, "<C-w>w");
+    let log = h.find_buffer(LOG_BUFFER).unwrap();
+    h.show(log, ShowIn::Current).unwrap();
+    keys(&mut h, "<C-w>w");
+    assert_eq!(h.focused_buffer(), Some(diff));
+    again(&mut h, "the diff beside the commits");
+    // And a commit opened beside its old diff: the diff goes, and its window must not fall back
+    // on the old files, the hidden buffer used last, which go too.
+    keys(&mut h, "<C-w>o<C-w>v<CR><CR>");
+    let diff = h.find_buffer(DIFF_BUFFER).unwrap();
+    keys(&mut h, "<C-w>w");
+    assert_eq!(h.focused_buffer(), h.find_buffer(LOG_BUFFER));
+    keys(&mut h, "j<CR>");
+    assert_eq!(
+        h.take_errors(),
+        Vec::<String>::new(),
+        "a commit beside its diff"
+    );
+    assert!(!h.is_live(diff));
+    assert_eq!(h.focused_buffer(), h.find_buffer(FILES_BUFFER));
+}
